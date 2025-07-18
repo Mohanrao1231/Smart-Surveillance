@@ -1,3 +1,13 @@
+// Refresh image every 5 seconds to simulate live feed
+const webcamImg = document.getElementById('live-webcam');
+function refreshWebcam() {
+  const baseUrl = 'https://www.skylinewebcams.com/webcam/italia/veneto/venezia/piazza-san-marco.jpg';
+  // Add timestamp to avoid cache
+  webcamImg.src = baseUrl + '?t=' + new Date().getTime();
+}
+refreshWebcam();
+setInterval(refreshWebcam, 5000);
+
 document.getElementById('detectButton').addEventListener('click', () => {
   const reportSection = document.getElementById('report-section');
   const now = new Date().toLocaleTimeString();
