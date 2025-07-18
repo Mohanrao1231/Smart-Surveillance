@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Surveillance Violation System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header>
+    <h1>Smart Surveillance: Waste Violation Detection</h1>
+  </header>
+
+  <main>
+    <section id="camera-section">
+      <h3>Live Feed: Webcam 1 (Piazza San Marco, Venice)</h3>
+      <iframe 
+        src="https://www.skylinewebcams.com/en/webcam/italia/veneto/venezia/piazza-san-marco.html" 
+        width="100%" 
+        height="400" 
+        style="border: 0; border-radius: 10px;" 
+        allowfullscreen>
+      </iframe>
+      <button id="detectButton">Simulate Littering Detection</button>
+    </section>
+
+    <section id="report-section" class="hidden">
+      <h2>Violation Report - Alert #<span id="alert-id">1</span></h2>
+      <div class="report-grid">
+        <div class="card">
+          <h3>🚨 Alert Information</h3>
+          <p><strong>Violation Type:</strong> <span class="badge warning">Public Littering</span></p>
+          <p><strong>Severity:</strong> <span class="badge medium">MEDIUM</span></p>
+          <p><strong>Time:</strong> <span id="alert-time"></span></p>
+          <p><strong>Camera:</strong> LiveCam-1 (Piazza San Marco, Venice)</p>
+          <p><strong>Location:</strong> Venice - Piazza San Marco (Simulated)</p>
+        </div>
+
+        <div class="card">
+          <h3>📸 Evidence Captured</h3>
+          <div class="evidence-frame">Captured Evidence Frame<br>CAM-001 - <span id="evidence-time"></span></div>
+          <p><strong>AI Detection Confidence:</strong> 94.7%</p>
+          <p><strong>Object Classification:</strong> Waste disposal violation</p>
+          <p><strong>Location Accuracy:</strong> ±2 meters</p>
+        </div>
+
+        <div class="card">
+          <h3>🧍 Individual Identification</h3>
+          <div class="face-box">
+            <p><strong>Face Recognition Analysis</strong></p>
+            <p>Match Confidence: <em>Processing...</em></p>
+            <p>Database Status: <em>Searching</em></p>
+            <p>Privacy Compliance: ✅ Compliant</p>
+            <small>* All facial recognition processing follows local data protection regulations.<br>* Individual consent and privacy rights are protected.</small>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>📝 Officer Notes</h3>
+          <textarea id="officer-notes" placeholder="Add additional notes or observations about this violation..."></textarea>
+        </div>
+
+        <div class="card">
+          <h3>📤 Report Actions</h3>
+          <button id="generate-report">📨 Generate & Send Report</button>
+          <hr>
+          <h4>🧾 Issue Direct Fine</h4>
+          <select id="fine-type">
+            <option value="">Select violation type</option>
+            <option value="public_littering">Public Littering</option>
+            <option value="hazardous_disposal">Hazardous Waste</option>
+            <option value="repeat_offender">Repeat Offender</option>
+          </select>
+          <input type="number" id="fine-amount" placeholder="Fine amount (₹)" />
+          <button id="issue-fine">✅ Issue Fine</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
