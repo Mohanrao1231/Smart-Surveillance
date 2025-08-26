@@ -1,0 +1,102 @@
+index.html:
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Surveillance Control Center</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Smart Surveillance Control Center</h1>
+    <p>AI-powered waste monitoring and violation detection system</p>
+  </header>
+
+  <!-- ✅ Updated Stats Section -->
+  <section class="stats">
+    <div class="card blue">
+      <h2>Camera Network</h2>
+      <p>12/15<br><small>80% Uptime</small></p>
+    </div>
+
+    <div class="card red">
+      <h2>Active Alerts</h2>
+      <p><span id="alertCount">2</span><br><small>Requires Attention</small></p>
+    </div>
+
+    <div class="card purple">
+      <h2>Processed Today</h2>
+      <p>67<br><small>+12% vs yesterday</small></p>
+    </div>
+
+    <div class="card teal">
+      <h2>Officers On Duty</h2>
+      <p>8<br><small>All Active</small></p>
+    </div>
+
+    <div class="card green">
+      <h2>System Health</h2>
+      <p>99.0%<br><small>Optimal</small></p>
+    </div>
+  </section>
+
+  <!-- ✅ Added Laptop Camera (Live) section -->
+  <section class="camera-section">
+    <h2>Laptop Camera (Live)</h2>
+    <video id="camera" autoplay playsinline muted style="width:100%; max-width:640px; border-radius:8px; background:#000"></video>
+    <p id="camStatus">Camera: initializing…</p>
+    <!-- hidden canvas used later if you want to send frames to a backend -->
+    <canvas id="frame" width="640" height="480" style="display:none"></canvas>
+  </section>
+
+  <section class="camera-section">
+    <h2>Live Camera Feeds</h2>
+    <div class="cameras">
+      <div class="camera alert">
+        <p class="label">⚠ Alert</p>
+        <div class="feed">CAM-001<br><small>Central Park - Zone A</small></div>
+        <p class="status online">🟢 Online</p>
+      </div>
+      <div class="camera">
+        <div class="feed">CAM-002<br><small>Main Street - Corner 3rd</small></div>
+        <p class="status online">🟢 Online</p>
+      </div>
+      <div class="camera alert">
+        <p class="label">⚠ Alert</p>
+        <div class="feed">CAM-003<br><small>Main Street - Corner 5th</small></div>
+        <p class="status online">🟢 Online</p>
+      </div>
+      <div class="camera">
+        <div class="feed">CAM-004<br><small>City Hall Plaza</small></div>
+        <p class="status offline">🔴 Offline</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="alerts">
+    <h2>🚨 Active Alerts</h2>
+    <div class="alert-item">
+      <p><strong>Littering</strong> – CAM-001 – 
+        <span class="badge medium">MEDIUM</span> 
+        <span class="badge pending">pending</span>
+      </p>
+      <button onclick="issueFine('CAM-001')">Issue Fine</button>
+    </div>
+    <div class="alert-item">
+      <p><strong>Improper Disposal</strong> – CAM-003 – 
+        <span class="badge high">HIGH</span> 
+        <span class="badge processing">processing</span>
+      </p>
+      <button onclick="issueFine('CAM-003')">Issue Fine</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Smart Surveillance</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
